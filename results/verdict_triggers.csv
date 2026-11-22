@@ -1,0 +1,8 @@
+what changes,median ratio,P(ratio>=1)
+Current plan (base),0.5203925560678739,0.0002
+Norfolk Vanguard fully online by 2030 for sure (p = 0.95),0.5585906644008841,0.0002
+Undated onshore/solar dated at sector rates,0.6130893771710213,0.0114
+Both of the above,0.6540680088528794,0.0164
++ 5.5 GW of extra near-certain capacity (illustrative) (median = 1),1.0,0.512
++ 6.3 GW of extra near-certain capacity (illustrative) (C1 passes),1.0755530803272988,0.6704
+"RWE guidance 2026-31 pro rata, all wind + solar (expected value)",1.4232555673513556,

@@ -1,0 +1,7 @@
+step,expected ratio (cumulative),change (cumulative),"change (isolated, vs Lab 5)"
+"Lab 5 logic, no Eemshaven (Lab 5 Monte Carlo median: 1.10)",1.1864233523673566,,
++ Eemshaven added to RWE's coal (GEM lists it under E.ON),1.0067711185140318,-0.17965223385332485,-0.17965223385332485
++ coal capacity factor calibrated on reported emissions (0.50 -> 0.50 x B),1.0885553259991114,0.08178420748507964,0.09637810603702102
++ onshore/solar: GEM-wide sector build rates instead of RWE-specific rates,1.0847615120986893,-0.003793813900422105,-0.004134901826754245
++ undated projects excluded (only identifiable projects count),0.41237491049637776,-0.6723866016023116,-0.7300763026409707
++ offshore: project-level public evidence instead of the RWE-specific rate,0.5225560060528653,0.11018109555648758,-0.5014204199381394

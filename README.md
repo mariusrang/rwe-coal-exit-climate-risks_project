@@ -19,17 +19,21 @@ H0 (from our V0) is evaluated through two criteria set after the V0 feedback, be
 |---|---|
 | Coal to replace (equity, coal part, Eemshaven fixed, CF calibrated on RWE's official Scope 1, B = 0.92) | 7.9 GW → 32.1 TWh/yr |
 | Ratio 2030, Track record (GEM-visible) | 0.34 [0.19–0.54] |
-| Ratio 2030, **Current plan** (GEM-visible / coverage-adjusted) | **0.51** [0.31–0.72] / 0.57 |
+| Ratio 2030, **Current plan** (GEM-visible / coverage-adjusted) | **0.52** [0.31–0.73] / 0.58 |
 | Ratio 2030, Full delivery (GEM-visible / coverage-adjusted) | 1.02 (P ≈ 0.55) / 1.22 (P ≈ 0.85) |
 | Ratio, Germany + Netherlands pipeline only | 0.11 |
-| Pace needed / implied by identifiable projects / RWE guidance 2026-31 | 2.23 / 1.15 / 3.17 GW/yr |
-| Needed ÷ RWE best 3-year pace (coverage-adjusted, decisive / GEM-visible / RWE-reported) | 1.14 / 1.78 / 0.93 |
+| Pace needed / implied by identifiable projects / RWE guidance 2026-31 | 2.23 / 1.17 / 3.17 GW/yr |
+| Needed ÷ RWE best 3-year pace (coverage-adjusted, decisive / GEM-visible / RWE-reported) | 1.14 / 1.78 / 0.93 (C2 passes only if GEM coverage ≤ 56%) |
+| Extra dated wind + solar needed for C1 (P ≥ 0.66), illustrative threshold | ≈ 6.3 GW by 2030 (≈ 1.3 GW/yr) |
+| Norfolk Vanguard certain to be online (its FID of 11 Nov 2026 is already in the base case) / undated pipeline dated / both | 0.56 / 0.61 / 0.65 |
+| Robustness: B_gen output calibration / track record excl. acquisitions / RWE EU wind vs NECP | 0.48 / 0.21 / ×1.42 vs ×1.95 |
 | 2030 emission intensity vs SBTi target (0.159 tCO₂e/MWh, from RWE's published 0.55 in 2022) | 0.19–0.22, above target under our model assumptions |
 
-**Verdict:** on identifiable projects H0 cannot be supported (C1 fails, C2 narrowly fails on the decisive basis). In its V0 wording,
+**Verdict:** on projects identifiable today H0 cannot be supported (C1 fails; C2 is not met at our central coverage estimate). In its V0 wording,
 the build-rate part of H0 holds, and C1 is met if everything planned before 2030 is built. RWE's coal timeline is aligned with the
-IEA NZE milestone; the replacement is not, on the projects visible today. A bridge table in the notebook explains the move from
-Lab 5 (1.10) to the current estimate step by step.
+IEA NZE milestone; the replacement is not, on the projects visible today. A bridge table (cumulative and isolated effects) explains the move from
+Lab 5 (1.10) to the current estimate. Offshore probabilities are anchored on UK CfD rounds 1-6 (15 of 17 commercial-scale winners went ahead; 5 of 7 since 2022) and LBNL
+*Queued Up*; the five largest undated onshore/solar projects were checked by hand; the calibration is validated out of sample; an EU per-technology NECP benchmark complements the IEA test.
 
 ## Repo structure
 
@@ -63,5 +67,6 @@ pipeline capacity has a start year.
 
 ## Use of AI tools
 
-We used an AI assistant (Claude, Anthropic) to help write and debug code, draft parts of the text and build the app and website.
+We used an AI assistant (Claude, Anthropic) to help write and debug code, draft parts of the text, build the app and website, and to critique our methodology during revisions
+(several design choices, such as the homogeneous bases, criteria C1/C2, the bridge, the out-of-sample check and the reference classes, were revised after AI-generated critiques).
 All modelling choices, sources and results were checked by the team.

@@ -1,0 +1,21 @@
+round,project,MW,status,class,went ahead,post-2022 round
+AR1 (2015),East Anglia One,714,operating,commercial fixed-bottom,True,False
+AR1 (2015),Neart na Gaoithe,448,operating,commercial fixed-bottom,True,False
+AR2 (2017),Hornsea 2,1386,operating,commercial fixed-bottom,True,False
+AR2 (2017),Moray East,950,operating,commercial fixed-bottom,True,False
+AR2 (2017),Triton Knoll,860,operating,commercial fixed-bottom,True,False
+AR3 (2019),Dogger Bank A (Creyke Beck A),1200,operating,commercial fixed-bottom,True,False
+AR3 (2019),Dogger Bank B (Creyke Beck B),1200,under construction,commercial fixed-bottom,True,False
+AR3 (2019),Dogger Bank C (Teesside A),1200,under construction,commercial fixed-bottom,True,False
+AR3 (2019),Seagreen phase 1,454,operating,commercial fixed-bottom,True,False
+AR3 (2019),Sofia phase 1,1400,under construction,commercial fixed-bottom,True,False
+AR4 (2022),Hornsea 3,2852,under construction,commercial fixed-bottom,True,True
+AR4 (2022),East Anglia 3 phase 1,1372,under construction,commercial fixed-bottom,True,True
+AR4 (2022),Inch Cape phase 1,1080,under construction,commercial fixed-bottom,True,True
+AR4 (2022),Moray West,294,operating,commercial fixed-bottom,True,True
+AR4 (2022),Norfolk Boreas phase 1,1396,stopped (Jul 2023),commercial fixed-bottom,False,True
+AR6 (2024),Hornsea 4,2400,stopped (May 2025),commercial fixed-bottom,False,True
+AR6 (2024),East Anglia Two,963,under construction,commercial fixed-bottom,True,True
+AR3 (2019),Forthwind (12 MW demonstrator),12,no evidence of construction,demonstrator / floating,False,False
+AR4 (2022),TwinHub (32 MW floating demonstrator),32,CfD terminated,demonstrator / floating,False,True
+AR6 (2024),Green Volt (400 MW floating),400,no FID found,demonstrator / floating,False,True

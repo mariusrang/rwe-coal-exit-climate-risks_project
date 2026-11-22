@@ -10,19 +10,23 @@
 \usepackage{xcolor}
 \usepackage{eurosym}
 \usepackage{float}
+\usepackage{array}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{placeins}
 \setlist{nosep, leftmargin=*}
 \graphicspath{{../figures/}{figures/}}
 \captionsetup{font=small, labelfont=bf}
 \sisetup{group-separator={,}}
 \urlstyle{same}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \title{\textbf{Is RWE on track for its 2030 coal exit?}\\[2pt]
 \large Replacement ratio and delivery credibility from asset-level data}
-\author{Victor Henz, Edgar Gusching, Marius Rang, Ylias Guetari\\[2pt]
+\author{\normalsize Victor Henz \quad Edgar Gusching \quad Marius Rang \quad Ylias Guetari\\[2pt]
 \small Climate Risks (IDSI 51003), Research and Emerging Topics --- role: sustainability consultant}
 \date{December 2026}
 
@@ -30,187 +34,202 @@
 \maketitle
 
 \begin{abstract}
-RWE has agreed to end lignite power generation in the Rhineland by 31 March 2030. Because the exit is fixed by law, we ask whether RWE's transition is credible as a business: does its new wind and solar replace the output of the coal it closes, and has RWE built at the pace this requires? Using the Global Energy Monitor (GEM) Global Integrated Power Tracker, corrected with public sources for ownership errors and outdated offshore statuses, we compute a capacity-factor-adjusted replacement ratio with a project-level Monte Carlo. On projects that can be identified today, the median ratio in 2030 is 0.51, so the coal output is very unlikely to be replaced; the ratio exceeds 1 only if everything planned before 2030 is built. The pace needed (about 2.2\,GW/yr) is slightly above RWE's best track record measured on a consistent basis, but within reach of its 2026 guidance. RWE's coal timeline is aligned with the IEA Net Zero milestone; what is not aligned, on identifiable projects, is the replacement.
+RWE has agreed to end lignite power generation in the Rhineland by 31 March 2030. Because the exit is fixed by law, we ask whether RWE's transition is credible as a business: does its new wind and solar replace the output of the coal it closes, and has RWE built at the pace this requires? Using the Global Energy Monitor (GEM) Global Integrated Power Tracker, corrected with public sources, we compute a capacity-factor-adjusted replacement ratio with a correlated, project-level Monte Carlo whose offshore probabilities are anchored on UK auction outcomes. \textbf{On projects identifiable today}, the median ratio in 2030 is 0.52 (90\% interval 0.31--0.73): RWE's coal output is very unlikely to be replaced. The pace required (2.2\,GW/yr) is above RWE's best track record at our central coverage estimate and below its 2026 guidance; about 6.3\,GW of additional dated wind and solar would be needed to make replacement likely. The final investment decision on Norfolk Vanguard (11 November 2026), the main event investors were waiting for, is included and does not close the gap.
 \end{abstract}
 
-\section{Introduction}
-Phasing out coal is the first step of every 1.5\,°C pathway: the IEA Net Zero scenario phases out unabated coal in advanced economies by 2030 \cite{iea2021}, and existing fossil infrastructure already commits more emissions than a 1.5\,°C budget allows \cite{tong2019}. In Europe the question is increasingly whether the companies that close coal plants also replace them. RWE runs one of Europe's largest lignite fleets, has one of the largest renewable pipelines of any European utility, and signed a dated agreement to exit lignite by 31 March 2030 \cite{bmwk2022}, for which it receives \euro2.6\,bn of compensation \cite{ec2023}. In August 2026 the German economy ministry let its review deadline pass without deciding whether about 3\,GW of RWE lignite should be kept in a reserve until 2033 \cite{cleanthinking2026}.
+\begin{tcolorbox}[colback=gray!6, colframe=gray!45, boxrule=0.5pt, arc=1pt, left=6pt, right=6pt, title=\textbf{Executive summary}, coltitle=black, colbacktitle=gray!18]
+\small
+\textbf{Question.} RWE must stop lignite power by 31 March 2030. Does its new wind and solar replace the output of the coal it closes, and can it build at the pace this requires?
 
-Because the exit itself is legally binding, our question is about RWE's transition: (1) does its wind and solar pipeline replace the output of the coal it closes, and (2) is the required pace credible given what RWE has delivered? Our project definition (V0) stated H0: \emph{the capacity-factor-adjusted replacement ratio is $\geq 1$ by 2030 and the build rate implied by the pipeline matches RWE's history.} A probability is not a test statistic, so we evaluate H0 through two criteria set after the V0 feedback, before the final analysis:
+\smallskip
+\textbf{Answer.} Not on the projects visible today. The pace needed is close to RWE's best record (1.14 times its best three years) and within its 2026 guidance, but a guidance is not a delivery: about \textbf{6.3\,GW of additional dated wind and solar} would be needed to make replacement likely.
+
+\smallskip
+\textbf{Three numbers.}
 \begin{itemize}
-\item \textbf{C1 (coverage):} $P(R_{2030}\geq1)\geq0.66$ under the Current plan scenario (``likely'' on the IPCC scale);
-\item \textbf{C2 (credibility):} the pace needed for $R=1$ is at most RWE's best 3-year average pace. The decisive basis is the coverage-adjusted one, the only basis on which both the need and the history are wind and solar in real GW; the GEM-visible and RWE-reported bases are reported as lower and upper bounds.
+\item \textbf{0.52}: median 2030 replacement ratio on identifiable projects (1.0 = coal output replaced); $P(\ge1)\approx0$.
+\item \textbf{2.2\,GW/yr}: new wind + solar needed, vs 1.2\,GW/yr supported by named projects and 3.2\,GW/yr in RWE's guidance.
+\item \textbf{6.3\,GW}: additional dated wind + solar by 2030 that would make replacement likely ($P\ge0.66$, criterion C1).
 \end{itemize}
-We also report H0 in its V0 wording (pace \emph{implied by} the pipeline vs history), which is a different question from C2 (pace \emph{needed}).
+\textbf{Three recommendations.}
+\begin{enumerate}
+\item \emph{Investors:} judge RWE on named, dated projects; track commissioned GW per year against 2.2\,GW and the share of the 2031 guidance attached to identified projects.
+\item \emph{RWE:} publish a dated 2026--2030 project list, and a gas-utilisation plan consistent with its SBTi intensity target, which it misses under our assumptions.
+\item \emph{Policymakers (a lead, not a result):} German firm capacity after 2030 is a system question that RWE's renewables do not answer; the choice between flexibility tenders and a lignite reserve needs its own cost and security analysis.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Introduction}
+Phasing out coal is the first step of every 1.5\,°C pathway: the IEA Net Zero scenario phases out unabated coal in advanced economies by 2030 \cite{iea2021}, and existing fossil infrastructure already commits more emissions than a 1.5\,°C budget allows \cite{tong2019}. RWE runs one of Europe's largest lignite fleets, has one of the largest renewable pipelines of any European utility, and signed a dated agreement to exit lignite by 31 March 2030 \cite{bmwk2022}, for which it receives \euro2.6\,bn of compensation \cite{ec2023}. In August 2026 the German economy ministry let its review deadline pass without deciding whether about 3\,GW of RWE lignite should be kept in reserve until 2033 \cite{cleanthinking2026}.
+
+Our project definition (V0) stated H0: \emph{the capacity-factor-adjusted replacement ratio is $\geq 1$ by 2030 and the build rate implied by the pipeline matches RWE's history.} A probability is not a test statistic, so we evaluate H0 through two criteria set after the V0 feedback, before the final analysis: \textbf{C1 (coverage)}, $P(R_{2030}\geq1)\geq0.66$ under the Current plan scenario (``likely'' on the IPCC scale); and \textbf{C2 (credibility)}, the pace needed for $R=1$ is at most RWE's best 3-year average pace, on the coverage-adjusted basis (the only basis on which need and history are both wind and solar in real GW). We also report H0 in its V0 wording (pace \emph{implied by} the pipeline vs history).
 
 \section{Literature}
-\paragraph{Utilities' transition and stranded assets.} Alova \cite{alova2020} analyses more than 3,000 utilities with asset-level data and finds that only about 10\% grew renewable capacity faster than fossil capacity. Pfeiffer et al.\ \cite{pfeiffer2016} show that the existing electricity capital stock already approaches the ``2\,°C capital stock'', Tong et al.\ \cite{tong2019} quantify the committed emissions of existing infrastructure, Caldecott \cite{caldecott2017} frames stranded assets as a financial and environmental risk, and Battiston et al.\ \cite{battiston2017} show how transition shocks propagate through the financial system. Our sector view follows this asset-level tradition.
+\paragraph{Stranded assets and utilities.} Alova \cite{alova2020} shows with asset-level data that only about 10\% of 3,000 utilities grew renewables faster than fossil capacity. Pfeiffer et al.\ \cite{pfeiffer2016} and Tong et al.\ \cite{tong2019} quantify the emissions already committed by existing plants, and Caldecott \cite{caldecott2017} and Battiston et al.\ \cite{battiston2017} frame the resulting financial risk. Our sector view follows this asset-level tradition.
 
-\paragraph{Credibility of corporate transition plans.} Dietz et al.\ \cite{dietz2021} show that most oil and gas companies' climate goals are not Paris-aligned once intensity and scope are assessed consistently, and Rekker et al.\ \cite{rekker2023} evaluate fossil producers' production plans against 1.5\,°C pathways and find large overshoots. Our credibility test applies the same idea, announcement versus delivery, to the build-out side, with the company's own track record as reference.
+\paragraph{Credibility of transition plans.} Dietz et al.\ \cite{dietz2021} and Rekker et al.\ \cite{rekker2023} compare company targets and production plans with Paris pathways and find large gaps between what is announced and what is consistent with 1.5\,°C. We apply the same distinction, announcement versus delivery, to the build-out side.
 
-\paragraph{Alignment metrics.} Our ratio belongs to the technology-share family used by PACTA \cite{pacta}. The Alignment Cookbook \cite{cookbook2020} stresses three choices we also had to make: scope (worldwide portfolio vs local), consolidation (equity vs operational control) and benchmark (company target vs external scenario). We report results for both perimeters and both consolidation rules.
+\paragraph{Delivery risk.} Pipelines overstate what gets built: only 19\% of US projects (14\% of capacity) that requested interconnection in 2000--2018 reached operation by 2023 \cite{lbnl2024}. UK offshore projects with a Contract for Difference (CfD) usually go ahead, but often late \cite{aures2019}, and since the 2022 cost shock two large CfD winners have been abandoned \cite{boreas2023,hornsea4}.
 
-\paragraph{The German coal exit.} Oei et al.\ \cite{oei2020} analyse the German phase-out and show that replacement capacity and security of supply are system questions, consistent with our finding that RWE's own pipeline replaces little of its coal output in Germany.
+\paragraph{Alignment metrics.} Our ratio belongs to the technology-share family of PACTA \cite{pacta}; following the Alignment Cookbook \cite{cookbook2020}, we make scope, consolidation and benchmark explicit. Oei et al.\ \cite{oei2020} show that replacement in Germany is a system question.
+
+\paragraph{Contribution.} Alova measures what utilities \emph{have} built, and PACTA-type tests compare announced capacity with scenarios. To our knowledge, no study combines an asset-level pipeline with delivery reference classes to test whether a utility replaces the coal it has committed to close. That is what we do for RWE, with the bridge, the criteria and the conditions under which our verdict would change made explicit.
 
 \section{Data and method}
-\subsection{Data and audit}
-Our main source is the GEM Global Integrated Power Tracker, September 2026 V2 (\num{183404} units, CC BY 4.0) \cite{gem2026}. RWE data come from its official reports and press releases \cite{rwefact2026,rwespr2023,rwe2024,rwe2025,rwe2026}, the SBTi validation \cite{sbti2025} and the IEA \cite{iea2025}. The audit leads to four corrections. (i) Only 28\% of RWE units have a parent recorded, and GEM captures about 64\% of the 18.0\,GW of wind and solar RWE reports for end 2024; we report every result on a \emph{GEM-visible} and a \emph{coverage-adjusted} basis and never compare across bases. (ii) GEM lists the Eemshaven hard-coal plant (GEM: $2\times800$\,MW; RWE quotes 1,560--1,580\,MW) under Essent/E.ON; it is RWE's \cite{rwebenelux}, so we add it back at 100\%, counting 75\% of its output as coal. (iii) GEM dates Neurath F and G to 2033 (the possible reserve) while the law says 2030; the contract is our main case. (iv) Only 34\% of RWE's pipeline MW has a start year, and several offshore statuses are out of date (Section 3.3).
+\textbf{Data and audit.} GEM Global Integrated Power Tracker, September 2026 V2 (\num{183404} units, CC BY 4.0) \cite{gem2026}; RWE reports and press releases \cite{rwefact2026,rwespr2023,rwe2024,rwe2025,rwe2026}; SBTi \cite{sbti2025}; IEA \cite{iea2025}. Four corrections: (i) GEM captures about 64\% of the 18.0\,GW of wind and solar RWE reports, so every result is given on a \emph{GEM-visible} and a \emph{coverage-adjusted} basis; (ii) GEM lists RWE's Eemshaven hard-coal plant under E.ON \cite{rwebenelux}, so we add it back (75\% coal); (iii) the 2030 contract, not GEM's 2033 dates, is the main case for Neurath F and G; (iv) only 34\% of RWE's pipeline MW has a start year and several offshore statuses are out of date.
 
-\subsection{The metric and its calibration}
+\textbf{Metric.}
 \begin{equation}
 R_T=\frac{\sum_{i\in\text{pipeline}} B_i\,\mathrm{GW}_i\,s_i\,CF_{\text{tech}(i)}}{\sum_{j\in\text{coal}} \mathrm{GW}_j\,s_j\,c_j\,CF_{\text{coal}}},
 \end{equation}
-with $s$ RWE's equity share, $c_j$ the coal share of unit $j$ (0.75 for Eemshaven), $CF$ drawn from triangular ranges (low / mode / high: offshore 0.33 / 0.38 / 0.45, onshore 0.20 / 0.26 / 0.33, solar 0.09 / 0.15 / 0.22, coal 0.40 / 0.50 / 0.65) and $B_i\sim\text{Bernoulli}(p_i)$ indicating whether project $i$ is online by $T=2030$. The ratio is a \textbf{portfolio} metric (does RWE replace the output and margin it loses?); we also compute it on the Germany + Netherlands perimeter, where the coal is.
+with $s$ RWE's equity share, $c_j$ the coal share of unit $j$, triangular capacity factors (low/mode/high: offshore 0.33/\allowbreak 0.38/\allowbreak 0.45, onshore 0.20/\allowbreak 0.26/\allowbreak 0.33, solar 0.09/\allowbreak 0.15/\allowbreak 0.22, coal 0.40/\allowbreak 0.50/\allowbreak 0.65) and $B_i\sim\text{Bernoulli}(p_i)$ for project $i$ being online by 2030. It is a portfolio metric; we also report the Germany + Netherlands perimeter.
 
-We calibrate fossil utilisation on RWE's official Scope 1 emissions (2019, 2021, 2022, 2023, 2025: 91.7, 86.9, 85.4, 61.9, 51.9\,MtCO$_2$e \cite{rwefact2026,rwespr2023}) with a regression through the origin, $\hat y=B\,x$: $B=0.92$ (90\% CI 0.83--1.02, $R^2=0.77$, $n=5$). The effective coal capacity factor is $0.50\times B=0.46$, and $B$ is drawn from its sampling distribution in the Monte Carlo. The coal output to replace is 32.1\,TWh/yr (7.9\,GW). $B$ absorbs all model error (capacity and emission factors, non-power Scope 1 sources); applying it to output as well assumes the error is mostly utilisation.
+\textbf{Calibration.} Fossil utilisation is calibrated on RWE's official Scope 1 emissions for the five years of its Factbook series (2019, 2021--23, 2025) \cite{rwefact2026,rwespr2023} with $\hat y=Bx$: $B=0.92$ (90\% CI 0.83--1.02), drawn in the Monte Carlo; coal output to replace is 32.1\,TWh/yr (7.9\,GW). Fitted on 2019--2023 only, the model predicts 2025 with a $+9\%$ error. Calibrating output on 2022 generation instead gives $B_{gen}=1.02$ and a ratio of 0.48: our main choice favours RWE (Appendix~\ref{app:robust}).
 
-\subsection{Project probabilities}
-For all projects except RWE's offshore wind we use \textbf{sector base rates} computed on all of GEM, to avoid the survival bias of rates computed on RWE's own, partly acquired, assets: construction 0.95; pre-construction with a start year $\le2030$: GEM-wide MW-weighted build rate of the technology (onshore 0.69, solar 0.73) $\times$ 0.8 for slippage; announced with a start year $\le2030$: half of that; undated: 0 (sensitivity). Multiplying $P(\text{built})\times P(\text{on time})$ assumes independence. Sector rates have their own biases: they use resolved projects only (censoring), they are global, and they ignore RWE's own delivery capacity, which is probably above average; the net effect is most likely towards caution, so we test Europe-only rates and RWE's own per-unit rate in the sensitivities.
+\textbf{Project probabilities.} Onshore and solar use sector base rates computed on all of GEM, to avoid the survival bias of RWE's partly acquired assets: construction 0.95; dated pre-construction, GEM-wide MW-weighted build rate (onshore 0.69, solar 0.73) $\times$ 0.8 for slippage; dated announced, half; undated, 0. We checked the five largest undated projects by hand (two thirds of the undated GW): none has a public date before 2030, and the largest (Vientos Magallánicos, Chile, 1.2\,GW) targets the end of 2030 at best, without permit or FID (Appendix~\ref{app:evidence}). RWE's offshore projects drive the result and are classified one by one from public sources (Table~\ref{tab:off}). Their probabilities combine a reference class and a judgement. Of the 17 new commercial-scale offshore projects awarded a UK CfD in rounds 1--6, 15 went ahead (8 operating, 7 under construction; ``went ahead'' measures continuation, not commissioning) \cite{cfdar3,cfdar4,cfdar6}. Both failures came after the 2022 cost shock (Norfolk Boreas, AR4; Hornsea 4, AR6, discontinued before FID in 2025 \cite{hornsea4}), so the post-2022 rate is lower: 5 of 7 ($\approx0.71$) against 15 of 17 ($\approx0.88$). On-time delivery is a \emph{judgement informed by observed delays} (up to about 17 months in early rounds \cite{aures2019}; Sofia, delivery year 2023/24, completes in 2026), which we set at 0.65--0.7. Before its final investment decision, this gave Norfolk Vanguard $p\approx0.48$--$0.62$. RWE and KKR reached financial close on 11 November 2026, with offshore construction from early 2027 and full commissioning of both phases planned for 2030 \cite{vanguardfid}: the ``will it be built'' risk is now small, the ``online by the end of 2030'' risk is not, since there is no buffer. We therefore use $p=0.65$ (sensitivity 0.45--0.9).
 
-RWE's offshore projects drive the result, so we classify each from public sources (Table~\ref{tab:off}); offshore projects without a final investment decision (FID) or with public commissioning after 2030 get $p=0$.
-
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
-\begin{tabular}{p{3.4cm}p{6.0cm}ccc}
+\begin{tabular}{@{}L{3.2cm}L{7.1cm}ccc@{}}
 \toprule
-Project & Public status (sources up to 8 Nov 2026) & COD & RWE share & $p$\\
+Project & Public status (sources up to 22 Nov 2026) & COD & RWE share & $p$\\
 \midrule
 Sofia (UK) & under construction \cite{rweoff2026} & 2026 & 100\% & 0.95\\
 Thor (DK) & under construction \cite{rwensc2025} & 2027 & 51\% & 0.95\\
 Nordseecluster A (DE) & under construction, first power July 2026 \cite{rweoff2026} & 2027 & 51\% & 0.95\\
 Nordseecluster B (DE) & foundations in production, COD early 2029 \cite{rweoff2026} & 2029 & 51\% & 0.85\\
 OranjeWind (NL) & under construction \cite{rweoff2026} & 2027 & 50\% & 0.95\\
-Norfolk Vanguard West / East (UK) & AR7 CfD; Vestas turbines contracted; FID targeted summer 2026, no public confirmation found as of 8 Nov 2026 \cite{rweAR7,rwevw2026,rweve2026} & 2029 / 2030 & 50\% & 0.60\\
-Dogger Bank South, Awel y Môr (UK) & AR7 CfD, COD 2031--32 \cite{rweAR7} & 2031+ & 51 / 60\% & 0\\
+Norfolk Vanguard W/E (UK) & AR7 CfD; Vestas turbines contracted; financial close with KKR on 11 Nov 2026, full commissioning planned 2030 \cite{rweAR7,rwevw2026,rweve2026,vanguardfid} & 2030 & 50\% & 0.65\\
+Dogger Bank South, Awel y Môr (UK) & AR7 CfD, COD 2031--32 \cite{rweAR7} & 2031+ & 51/60\% & 0\\
 Norfolk Boreas, US projects & no CfD / US offshore paused \cite{offshoremag2025} & -- & -- & 0\\
 \bottomrule
 \end{tabular}
-\caption{RWE offshore wind projects reclassified from public sources. F.E.W.\ Baltic II (Poland) was sold to PGE and is removed. For Vanguard we use GEM's 2.8\,GW (consistent with $2\times92$ Vestas 15\,MW turbines); with the 3.1\,GW quoted at the CfD award, the ratio rises by about 0.01.}
+\caption{RWE offshore wind projects reclassified from public sources (F.E.W.\ Baltic II was sold and is removed).}
 \label{tab:off}
 \end{table}
 
-\subsection{Scenarios and uncertainty}
-\emph{Track record}: RWE adds wind and solar as in 2016--2025 (bootstrap of yearly additions). \emph{Current plan}: each project is drawn with the probability above; the sector rates, the offshore probabilities and $B$ are themselves uncertain. \emph{Full delivery}: everything with a planned start before 2030 is built, plus undated onshore and solar at 0.8. These are our own delivery hypotheses, not IEA scenarios. Projects share risks (supply chains, auctions, rates), so outcomes are drawn through a Gaussian copula with a common shock per group ($\rho=0.5$ offshore, $0.3$ onshore/solar). We run \num{5000} draws and report probabilities rounded to 0.05 with IPCC likelihood terms.
+\textbf{Scenarios.} \emph{Track record}: RWE adds wind and solar as in 2016--2025 (bootstrap). \emph{Current plan}: each project drawn with its probability; sector rates, offshore probabilities and $B$ are themselves uncertain. \emph{Full delivery}: everything planned before 2030 is built, plus undated onshore and solar at 0.8. Outcomes are correlated through a Gaussian copula with a common shock per group ($\rho=0.5$ offshore, 0.3 otherwise); \num{5000} draws; probabilities rounded to 0.05.
 
 \section{Sector view}
-Europe (EU-27, UK, Norway, Switzerland) still operates 77.5\,GW of coal, 70\% in Germany and Poland. If all GEM retirement dates are respected, 43\% closes by 2030. At \euro100/t the fleet's carbon bill is about \euro35\,bn a year, and RWE's Niederaussem and Neurath plants rank fourth and fifth by carbon cost. Fig.~\ref{fig:sector}a shows the gap in TWh between expected new wind and solar and coal output by country: Germany and Poland have by far the largest shortfall. Among utilities (European assets only, same uncalibrated coal capacity factor for all, Fig.~\ref{fig:sector}b), the Central European coal owners have almost no dated pipeline; RWE has the largest expected new output among coal owners but, on its European assets alone, it covers only about a fifth of its coal output.
+Europe (EU-27, UK, Norway, Switzerland) still runs 77.5\,GW of coal, 70\% in Germany and Poland, and 43\% closes by 2030 if GEM retirement dates hold. Germany and Poland have by far the largest gap between expected new wind and solar and coal output (Fig.~\ref{fig:sector}a). Among utilities (European assets, same rule for all, Fig.~\ref{fig:sector}b), Central European coal owners have almost no dated pipeline; RWE has the largest expected new output among coal owners but covers only about a fifth of its coal output on European assets. This is lower than the 0.52 below because the peer view uses GEM's outdated offshore statuses and no calibration; correcting the offshore statuses alone gives 0.41, and adding RWE's non-European projects gives the portfolio figure.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.49\linewidth]{s1_country_gap.png}\hfill
 \includegraphics[width=0.49\linewidth]{s1_peers.png}
-\caption{(a) Expected new wind + solar output by 2030 minus coal output, by country (TWh/yr). (b) European utilities, European assets only: coal output vs expected new wind + solar output.}
+\caption{(a) Expected new wind + solar output by 2030 minus coal output, by country (TWh/yr). (b) European utilities, European assets only.}
 \label{fig:sector}
 \end{figure}
 
 \section{Results for RWE}
-\subsection{History, pipeline and the bridge from earlier estimates}
-RWE's wind and solar additions visible in GEM averaged 0.78\,GW/yr over 2016--2025, with a best 3-year average of 1.26\,GW/yr (2021--23); coverage-adjusted, 1.22 and 1.95\,GW/yr. RWE reports about 2.0\,GW commissioned in 2024 and 2.8\,GW in 2025, across all technologies including batteries (Fig.~\ref{fig:hist}a). Of 27.1\,GW (equity) of pipeline in GEM, 5.7\,GW is expected online by 2030 in the Current plan, 3.7\,GW of it offshore and only 1.1\,GW in Germany and the Netherlands (Fig.~\ref{fig:hist}b).
+\subsection{Replacement ratio (C1) and the bridge from Lab 5}
+Of 27.1\,GW (equity) of pipeline in GEM, 5.7\,GW is expected online by 2030 in the Current plan, 3.7\,GW of it offshore and only 1.1\,GW in Germany and the Netherlands. \textbf{C1 is not met} on either basis (Table~\ref{tab:scen}, Fig.~\ref{fig:scen}); it is met only under Full delivery on the coverage-adjusted basis. On the Germany + Netherlands perimeter the ratio is 0.11.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.52\linewidth]{r2_history.png}\hfill
-\includegraphics[width=0.46\linewidth]{r5_pipeline_composition.png}
-\caption{(a) Wind + solar commissioned per year: GEM-visible, coverage-adjusted, and RWE-reported (all technologies). (b) Expected new capacity by 2030 by region and technology (Current plan).}
-\label{fig:hist}
-\end{figure}
-
-Our Lab 5 gave a median ratio of 1.10. Table~\ref{tab:bridge} explains the move to the current estimate in expected value, one documented correction at a time. Adding Eemshaven and replacing RWE-specific stage rates by sector rates are the largest downward steps; the calibration and the offshore evidence (several projects are further advanced than GEM shows) move the ratio up. Excluding undated projects is a choice that makes the main case a lower bound.
-
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
-\begin{tabular}{lcc}
-\toprule
-Step (cumulative) & Expected ratio & Change\\
-\midrule
-Lab 5 logic, no Eemshaven (Lab 5 Monte Carlo median 1.10) & 1.19 & \\
-+ Eemshaven added to the coal & 1.01 & $-0.18$\\
-+ coal capacity factor calibrated on reported emissions & 1.09 & $+0.08$\\
-+ sector build rates instead of RWE-specific rates & 0.52 & $-0.57$\\
-+ undated projects excluded & 0.30 & $-0.22$\\
-+ offshore projects from public evidence (current main case) & 0.52 & $+0.22$\\
-\bottomrule
-\end{tabular}
-\caption{Bridge from the Lab 5 estimate to the current main case (expected values; the Current plan Monte Carlo median is 0.51).}
-\label{tab:bridge}
-\end{table}
-
-\subsection{Replacement ratio and criterion C1}
-\begin{table}[H]
-\centering\small
-\begin{tabular}{llccc}
+\begin{tabular}{@{}llccc@{}}
 \toprule
 Scenario & Basis & New GW 2030 & Ratio median [90\% int.] & $P(R\ge1)$\\
 \midrule
 Track record & GEM-visible & 3.8 & 0.34 [0.19--0.54] & $\approx0$\\
-Current plan & GEM-visible & 5.8 & 0.51 [0.31--0.72] & $\approx0$\\
+Current plan & GEM-visible & 5.8 & 0.52 [0.31--0.73] & $\approx0$\\
 Full delivery & GEM-visible & 12.2 & 1.02 [0.70--1.32] & $\approx0.55$\\
-Track record & coverage-adjusted & 6.0 & 0.52 [0.30--0.84] & $\approx0$\\
-Current plan & coverage-adjusted & 6.8 & 0.57 [0.34--0.84] & $\approx0$\\
+Current plan & coverage-adjusted & 6.8 & 0.58 [0.35--0.85] & $\approx0$\\
 Full delivery & coverage-adjusted & 15.5 & 1.22 [0.84--1.60] & $\approx0.85$\\
 \bottomrule
 \end{tabular}
-\caption{Replacement ratio in 2030 (portfolio perimeter). On the Germany + Netherlands perimeter the expected ratio is 0.11.}
+\caption{Replacement ratio in 2030 (portfolio perimeter).}
 \label{tab:scen}
 \end{table}
 
-C1 is not met under the Current plan on either basis (Table~\ref{tab:scen}, Fig.~\ref{fig:scen}). It is met under Full delivery on the coverage-adjusted basis (``likely''), and close to the threshold on the GEM basis (``about as likely as not''): C1 fails because of what cannot yet be identified, not because the announced plan is too small. Counting only capacity online before 31 March 2030 lowers the median to 0.47.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{r3_scenarios.png}
-\caption{Left: new wind + solar capacity since end 2025 (GEM-visible basis); lines are straight interpolations between 2025 and the 2030 median and bands, not modelled yearly paths. Right: distribution of the 2030 replacement ratio.}
+\includegraphics[width=0.92\linewidth]{r3_scenarios.png}
+\caption{Left: new wind + solar capacity since end 2025 (GEM-visible; straight lines between 2025 and the 2030 quantiles). Right: distribution of the 2030 replacement ratio.}
 \label{fig:scen}
 \end{figure}
 
-\subsection{Criterion C2 and RWE's strategy}
-A ratio of 1 needs 11.1\,GW of new wind and solar, i.e.\ 2.2\,GW/yr to the end of 2030 (2.6\,GW/yr to be online before 31 March 2030). On the decisive coverage-adjusted basis this is $1.14\times$ RWE's best 3-year average, so \textbf{C2 narrowly fails}. The bounds are $1.78\times$ (GEM-visible) and $0.93\times$ (RWE-reported 2024--25, including batteries). The best 3-year average includes acquired assets; removing all US assets commissioned before 2023 (largely acquired with E.ON's portfolio in 2019 and Con Edison Clean Energy in 2023) lowers it and raises the factor to $1.9\times$. Comparing a physical need with GEM-visible history alone would overstate the gap, which is why the decisive basis matters.
+Lab 5 gave 1.10. Table~\ref{tab:bridge} shows each correction applied cumulatively (order-dependent) and alone (not order-dependent). Two corrections matter, excluding undated projects and using offshore evidence, and they overlap because Lab 5 counted offshore projects with neither FID nor date at $p=0.54$.
 
-In the V0 wording of H0, the pace implied by the identifiable pipeline (1.15\,GW/yr) is within RWE's GEM-visible history (0.78--1.26\,GW/yr), so this part of H0 holds: RWE is not planning to build faster than it has, it has too little that can be identified. RWE cut its 2025--2030 net investment plan by \euro10\,bn to \euro35\,bn in March 2025 and paused its US offshore activities \cite{rwe2025,offshoremag2025}; in March 2026 it guided to about 65\,GW by 2031, of which about 19\,GW outside German flexible generation, i.e.\ about 3.2\,GW/yr including batteries \cite{rwe2026}. If all of it were wind and solar, the 2030 ratio would be about 1.4. The difference between this guidance and the 1.2\,GW/yr supported by named, dated projects is where the credibility risk lies.
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Correction & Ratio (cumul.) & $\Delta$ cumul. & $\Delta$ isolated\\
+\midrule
+Lab 5 logic, no Eemshaven (Lab 5 MC median 1.10) & 1.19 & & \\
++ Eemshaven added to RWE's coal & 1.01 & $-0.18$ & $-0.18$\\
++ coal CF calibrated on reported emissions & 1.09 & $+0.08$ & $+0.10$\\
++ onshore/solar: sector build rates & 1.08 & $<0.01$ & $<0.01$\\
++ undated projects excluded & 0.41 & $-0.67$ & $-0.73$\\
++ offshore: public evidence instead of RWE rate & 0.52 & $+0.11$ & $-0.50$\\
+\bottomrule
+\end{tabular}
+\caption{Bridge from Lab 5 to the main case (expected values; Monte Carlo median 0.52). Isolated changes are measured against the Lab 5 start.}
+\label{tab:bridge}
+\end{table}
 
-\subsection{Benchmarks}
-On coal, RWE's timeline is aligned with the IEA Net Zero milestone of phasing out unabated coal in advanced economies by 2030 \cite{iea2021}. For renewables, we apply IEA multipliers pro rata to RWE's 2022 wind and solar capacity: $\times2.49$ (IEA Renewables 2025 main case, 9,530\,GW), $\times2.72$ (accelerated case) and $\times3$ (tripling, about 11,500\,GW according to the IEA) \cite{iea2025}, i.e.\ 26.4, 28.8 and 31.8\,GW on the GEM basis. No scenario reaches even the main case (Current plan 18.0\,GW, Full delivery 24.4\,GW). These multipliers cover all renewables, including slow-growing hydro, and are global; a European per-technology trajectory, as in PACTA, would be a better yardstick and is left for future work.
+\subsection{Pace (C2) and RWE's strategy}
+A ratio of 1 needs 11.1\,GW of new wind and solar: 2.2\,GW/yr to the end of 2030 (2.6\,GW/yr to be online before 31 March 2030). On the coverage-adjusted basis this is $1.14\times$ RWE's best 3-year average (Fig.~\ref{fig:hist}a), so \textbf{C2 is not met at our central coverage estimate}; it would pass only if GEM saw 56\% or less of RWE's fleet (bounds: $1.78\times$ GEM-visible, $0.93\times$ RWE-reported including batteries; $1.9\times$ without acquired US assets). In the V0 wording, the pace implied by the identifiable pipeline (1.17\,GW/yr) is within RWE's history (0.78--1.26\,GW/yr): RWE is not planning to build faster than it has, it has too little that can be identified. RWE's March 2026 guidance, about 3.2\,GW/yr including batteries \cite{rwe2026}, would give a ratio near 1.4 if all of it were wind and solar.
 
-\subsection{Sensitivities}
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{r4_tornado.png}
-\caption{Median replacement ratio under one-at-a-time changes (Current plan, GEM-visible basis).}
-\label{fig:tornado}
+\includegraphics[width=0.52\linewidth]{r2_history.png}\hfill
+\includegraphics[width=0.46\linewidth]{r5_pipeline_composition.png}
+\caption{(a) Wind + solar commissioned per year, coverage-adjusted, with the best 3-year average used in C2. (b) Expected new capacity by 2030 by region and technology (Current plan).}
+\label{fig:hist}
 \end{figure}
-No single assumption brings the Current plan to 1 (Fig.~\ref{fig:tornado}). Including undated onshore and solar gives 0.61, removing Eemshaven 0.60, Europe-only or RWE-specific build rates 0.49--0.51, and the plausible range for Norfolk Vanguard 0.46--0.55. With a 2035 horizon (Dogger Bank South and Awel y Môr included) the expected ratio is 0.67. A full fossil exit (coal and 15.7\,GW of gas) gives 0.20.
+
+\subsection{What would change the verdict}
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}L{9.6cm}cc@{}}
+\toprule
+Change to the Current plan (GEM-visible) & Median ratio & $P(R\ge1)$\\
+\midrule
+Base (Vanguard FID included, $p=0.65$) & 0.52 & $\approx0$\\
+Norfolk Vanguard certain to be fully online by 2030 ($p=0.95$) & 0.56 & $\approx0$\\
+Undated onshore/solar at sector rates (all / excl.\ projects checked with no 2030 path) & 0.61 / 0.57 & $\approx0$\\
++ 6.3\,GW of additional dated wind + solar, delivered with near certainty & 1.08 & 0.67\\
+RWE 2026 guidance, pro rata, all wind + solar (expected value) & $\approx1.4$ & --\\
+\bottomrule
+\end{tabular}
+\caption{Conditions under which the C1 verdict changes. The 6.3\,GW line is an illustrative threshold, not a forecast.}
+\label{tab:flip}
+\end{table}
+The events investors watch move the ratio far less than the gap. C1 would be met with roughly 6.3\,GW of additional dated wind and solar by 2030 (1.3\,GW/yr), which is roughly the part of RWE's guidance not yet attached to named projects.
+
+\subsection{Benchmarks and robustness}
+On coal, RWE's timeline is aligned with the IEA Net Zero milestone \cite{iea2021}. On renewables, no scenario reaches the IEA main-case multiple applied to RWE's 2022 capacity \cite{iea2025}. Against the EU member states' final NECPs \cite{ember2025} (wind $\times1.95$ from 2024 to 2030), RWE's EU wind grows $\times1.42$ under the Current plan; because undated projects count as zero, this is a lower bound for RWE and partly measures missing dates in GEM. No single sensitivity brings the Current plan near 1 (Appendix~\ref{app:robust}): Europe-only or RWE-specific build rates give 0.50--0.52, Vanguard's plausible range 0.49--0.55, a 2035 horizon 0.68.
 
 \section{Extensions}
-\paragraph{SBTi intensity.} RWE's SBTi-validated target is $-71.1\%$ Scope 1+2 emissions per MWh by 2030 versus 2022 \cite{sbti2025}. RWE publishes 0.55\,tCO$_2$e/MWh for 2022 (0.48 in 2023, 0.43 in 2025) \cite{rwespr2023,rwefact2026}, so the 2030 target is 0.159. Our model reproduces the published 2025 intensity well (0.44 vs 0.43). \textbf{Under our model assumptions}, the 2030 intensity is 0.22\,tCO$_2$e/MWh under the Current plan and 0.19 under Full delivery with coal closed on time, and higher with a reserve (Fig.~\ref{fig:emis}). The driver is the gas fleet: at a gas capacity factor of 0.30 the intensity is still about 0.18. This rests on a five-point calibration and constant gas utilisation, so we read it as ``the target requires lower gas utilisation or more renewables than our scenarios contain'' rather than as a firm prediction.
+\textbf{SBTi intensity.} RWE's target is $-71.1\%$ Scope 1+2 emissions per MWh by 2030 versus 2022 \cite{sbti2025}; from RWE's published 0.55\,tCO$_2$e/MWh in 2022, the target is 0.159. Under our model assumptions the 2030 intensity is 0.19--0.22, above target, mainly because of RWE's $\approx$17\,GW gas fleet (Fig.~\ref{fig:emis}). A check using only RWE's published values points the same way: the intensity fell by 7.9\% a year in 2022--2025, while the target needs 18\% a year from 2025 (extrapolating three points, one of them the 2022 gas crisis, is much weaker and we do not lean on it).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{g1_emissions_intensity.png}
-\caption{Left: RWE's official Scope 1 emissions, our calibrated model and the Current plan projection. Right: 2030 intensity vs the SBTi target (coal closed by contract).}
+\includegraphics[width=0.92\linewidth]{g1_emissions_intensity.png}
+\caption{Left: RWE's reported Scope 1 emissions (MtCO$_2$e), our calibrated model and the Current plan projection, anchored on 2025. Right: 2030 intensity vs the SBTi target (coal closed by contract); medians and 90\% intervals.}
 \label{fig:emis}
 \end{figure}
 
-\paragraph{Carbon cost relative to EBITDA.} The course guidelines call carbon cost / company value a ``Climate VaR''; what we compute is a flow ratio, not a quantile of a loss distribution. RWE's 2025 gross carbon cost equals 83\% of its adjusted EBITDA at \euro82/t; with coal closed it falls to about 34\% of 2027 guided EBITDA. EBITDA is already net of carbon costs that are largely passed into power prices, the price path is flat, hedging is ignored, and the \euro2.6\,bn compensation is not included.
+\textbf{Carbon cost relative to EBITDA.} A flow ratio, not a value-at-risk: RWE's 2025 gross carbon cost equals 83\% of adjusted EBITDA at \euro82/t, falling to about 34\% of 2027 guided EBITDA once coal closes (gross of pass-through and of the \euro2.6\,bn compensation).
 
-\paragraph{Firm capacity.} With de-rating factors in the range proposed for the GB Capacity Market (offshore 12--15\%, onshore 8--9\%, solar 1--2\% \cite{ngdrf}), used as a proxy for lack of German equivalents, and 0.90 for thermal plants, RWE loses about 7.1\,GW of firm capacity in Germany and the Netherlands; its own new wind, solar and gas there replace about 1.7\,GW. The remaining gap is a system question, which is why a reserve is being discussed.
+\textbf{Firm capacity.} With GB Capacity Market de-rating factors as a proxy (offshore 12--15\%, onshore 8--9\%, solar 1--2\% \cite{ngdrf}; an illustrative NESO figure gives $\approx$14\% for wind \cite{neso2025}), RWE loses about 7.1\,GW of firm capacity in Germany and the Netherlands and its own new projects replace about 1.7\,GW. This is an order of magnitude, not a security-of-supply study.
 
-\section{Uncertainty and limitations}
-(i) Ownership coverage and an undated pipeline: the main case is a lower bound by construction. (ii) Sector rates, the 0.8 slippage factor, the offshore probabilities and the correlations are assumptions. (iii) The calibration uses five points; $B$ is drawn in the Monte Carlo, but its use on output assumes the error is mostly utilisation. (iv) In our back-test (Lab 5), even the best simple model covered only 67\% of outcomes three years ahead with a nominal 90\% band, and a naive drift had the best interval score \cite{gneiting2007}; our intervals are therefore probably still too narrow. (v) The history is a back-projection that includes acquisitions. (vi) The metric is in energy and says nothing about firm capacity.
+\section{Limitations}
+(i) The main case is a lower bound by construction (coverage 64\%, mostly undated pipeline). (ii) Sector rates, slippage and correlations are assumptions; the offshore reference class is small (one country, one scheme) and on-time delivery is a judgement. (iii) The calibration uses five points ($+9\%$ out of sample). (iv) The coverage factor comes from one year; C2 flips at 0.56. (v) Our Lab 5 back-test suggests 90\% intervals are too narrow \cite{gneiting2007}. (vi) Capacity factors are the same in every country: US, Australian and Chilean solar runs nearer 0.22--0.25 than our 0.15, but only 0.12\,GW of such solar is expected by 2030, so raising it to 0.23 leaves the ratio at 0.52. (vii) The metric is in energy, not firm capacity.
 
-\section{Conclusion and recommendations}
-On identifiable projects, H0 cannot be supported: C1 fails, and C2 narrowly fails on the decisive basis. Two qualifications matter: in its V0 wording the build-rate part of H0 holds, and C1 is met if everything planned before 2030 is built. RWE's coal timeline is NZE-aligned; the replacement is not, on the projects visible today. We recommend that investors judge RWE on named, dated projects (FID of Norfolk Vanguard, progress of Nordseecluster B, commissioned GW per year against about 2.2\,GW/yr); that RWE publish a dated project list and a plan for gas utilisation consistent with its SBTi target; and that policymakers treat post-2030 firm capacity as a system issue to be solved by timely flexibility tenders rather than a lignite reserve.
+\section{Conclusion}
+On projects identifiable today, H0 cannot be supported: C1 fails, and C2 is not met at our central coverage estimate. In its V0 wording the build-rate part of H0 holds, and C1 is met if everything planned before 2030 is built. RWE's coal timeline is NZE-aligned; the replacement is not yet: about 6.4\,GW of additional dated wind and solar would be needed to make it likely. Recommendations are in the executive summary.
 
-\paragraph{Changes since the project definition.} The denominator is the coal RWE committed to close rather than coal, gas and oil (RWE has no dated gas exit; full fossil exit is a sensitivity); we use equity share and report operational control as a sensitivity; we use GEM September 2026 V2; ENTSO-E capacity factors were replaced by calibration on reported emissions and generation because we could not set up the ENTSO-E API in time; and H0 is evaluated through criteria set after the V0 feedback.
+\textbf{Changes since the project definition.} The denominator is the coal RWE committed to close (full fossil exit is a sensitivity, 0.20); equity share with operational control as a sensitivity; GEM September 2026 V2; ENTSO-E capacity factors replaced by calibration on reported emissions; H0 evaluated through criteria set after the V0 feedback.
 
-\paragraph{Use of AI tools.} We used an AI assistant (Claude, Anthropic) to help write and debug code, draft text, and build the dashboard and website. Modelling choices, sources and results were checked by the team.
+\textbf{Use of AI tools.} We used an AI assistant (Claude, Anthropic) to help write and debug code, draft text, build the dashboard and website, and to critique our methodology during revisions: several design choices (homogeneous bases, criteria C1/C2, the bridge, the out-of-sample check, the reference classes) were revised after AI-generated critiques. Modelling choices, sources and results were checked by the team.
 
-\paragraph{Reproducibility.} Code and data processing are in the project repository:
-\begin{itemize}
-\item notebook: \path{notebooks/RWE_coal_exit_final_project.ipynb}
-\item app: \path{app/streamlit_app.py}; website: \path{docs/index.html}
-\end{itemize}
+\textbf{Reproducibility.} \path{notebooks/RWE_coal_exit_final_project.ipynb} (all numbers and tables, exported to \path{results/}); \path{app/streamlit_app.py}; \path{docs/index.html}.
 
-\begin{thebibliography}{99}\small\sloppy
+\FloatBarrier
+\begin{thebibliography}{99}\footnotesize\sloppy
 \bibitem{alova2020} Alova, G. (2020). A global analysis of the progress and failure of electric utilities to adapt their portfolios of power-generation assets to the energy transition. \emph{Nature Energy}, 5, 920--927. \url{https://doi.org/10.1038/s41560-020-00686-5}
 \bibitem{battiston2017} Battiston, S., Mandel, A., Monasterolo, I., Schütze, F. and Visentin, G. (2017). A climate stress-test of the financial system. \emph{Nature Climate Change}, 7, 283--288. \url{https://doi.org/10.1038/nclimate3255}
 \bibitem{caldecott2017} Caldecott, B. (2017). Introduction to special issue: stranded assets and the environment. \emph{Journal of Sustainable Finance \& Investment}, 7(1), 1--13. \url{https://doi.org/10.1080/20430795.2016.1266748}
@@ -241,6 +260,89 @@ On identifiable projects, H0 cannot be supported: C1 fails, and C2 narrowly fail
 \bibitem{offshoremag2025} Offshore Magazine (2025). RWE suspends US offshore wind energy development activities, 29 April 2025. \url{https://www.offshore-mag.com/renewable-energy/news/55286697/rwe-rwe-suspends-us-offshore-wind-energy-development-activities} (accessed 8 Nov 2026).
 \bibitem{rwebenelux} RWE Benelux. Eemshaven power plant. \url{https://benelux.rwe.com/en/locations/eemshaven-power-plant} (accessed 8 Nov 2026).
 \bibitem{sbti2025} RWE AG (2025). SBTi confirms that RWE's emission reduction targets are in line with a 1.5-degree pathway, 16 January 2025. \url{https://www.rwe.com/en/press/rwe-ag/2025-01-16-sbti-confirms-rwe-targets-inline-with-1-5-degree-pathway/} (accessed 8 Nov 2026).
+\bibitem{aures2019} Woodman, B. and Fitch-Roy, O. (2019). \emph{Auctions for the support of renewable energy in the UK}. AURES II case study D2.1-UK, University of Exeter. \url{https://ore.exeter.ac.uk/repository/bitstream/10871/39258/1/AURES_II_UK_case_study.pdf} (accessed 8 Nov 2026).
+\bibitem{lbnl2024} Rand, J. et al.\ (2024). \emph{Queued Up: 2024 Edition}. Lawrence Berkeley National Laboratory. \url{https://emp.lbl.gov/news/grid-connection-backlog-grows-30-2023-dominated-requests-solar-wind-and-energy-storage} (accessed 8 Nov 2026).
+\bibitem{boreas2023} offshoreWIND.biz (2023). Vattenfall stops developing major wind farm offshore UK, will review entire 4.2\,GW zone, 20 July 2023. \url{https://offshorewind.biz/2023/07/20/breaking-vattenfall-stops-developing-major-wind-farm-offshore-uk-will-review-entire-4-2-gw-zone} (accessed 8 Nov 2026).
+\bibitem{ember2025} Ember (2025). EU national targets show gas in decline: renewables targets. \url{https://ember-energy.org/latest-insights/eu-national-targets-show-gas-in-decline/renewables-targets} (accessed 8 Nov 2026).
+\bibitem{neso2025} NESO (2025). Freedom of information response FOI/25/109 on the Winter Outlook 2025/26, 1 October 2025. \url{https://www.neso.energy/document/369761/download} (accessed 11 Nov 2026).
+\bibitem{cfdar3} BEIS (2019). Contracts for Difference Allocation Round 3: results, revised 11 October 2019. \url{https://www.gov.uk/government/publications/contracts-for-difference-cfd-allocation-round-3-results} (accessed 11 Nov 2026).
+\bibitem{cfdar4} BEIS (2022). Contracts for Difference Allocation Round 4: results. \url{https://www.gov.uk/government/publications/contracts-for-difference-cfd-allocation-round-4-results} (accessed 11 Nov 2026).
+\bibitem{cfdar6} DESNZ (2024). Contracts for Difference Allocation Round 6: results, 3 September 2024; summarised in offshoreWIND.biz, 5.3\,GW of UK offshore wind projects secure Contracts for Difference. \url{https://offshorewind.biz/2024/09/03/5-3-gw-of-uk-offshore-wind-projects-secure-contracts-for-difference} (accessed 11 Nov 2026).
+\bibitem{hornsea4} Offshore Magazine (2025). Ørsted halts North Sea Hornsea 4 wind project due to escalating risks, costs, May 2025. \url{https://offshore-mag.com/renewable-energy/news/55289085/rsted-rsted-halts-north-sea-hornsea-4-wind-project-due-to-escalating-risks-costs} (accessed 11 Nov 2026).
+\bibitem{vanguardfid} Enerdata (2026). RWE and KKR reach financial close on 2 offshore wind projects in the UK (2.8\,GW), 13 November 2026, citing RWE's press release of 11 November 2026. \url{https://www.enerdata.net/publications/daily-energy-news/rwe-and-kkr-reach-financial-close-2-offshore-wind-projects-uk-28-gw.html} (accessed 22 Nov 2026).
+\bibitem{vientos2024} Energy Magazine (2024). RWE Renewables advances Vientos Magallánicos wind and hydrogen project in southern Chile, 4 January 2024. \url{https://energymagz.com/13715/rwe-renewables-advances-vientos-magallanicos-wind-and-hydrogen-project-in-southern-chile} (accessed 11 Nov 2026).
+\bibitem{forged} RWE Clean Energy. Forged Ethic Wind Energy Project. \url{https://americas.rwe.com/projects-and-locations/forged-ethic-wind-energy-project/} (accessed 11 Nov 2026).
 \bibitem{ngdrf} Solar Power Portal (2024). National Grid unveils proposed terms, de-rating factors for renewables in the Capacity Market. \url{https://www.solarpowerportal.co.uk/utility-scale-solar/national-grid-unveils-proposed-terms-de-rating-factors-for-renewables-in-the-capacity-market} (accessed 8 Nov 2026).
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Evidence tables}\label{app:evidence}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lL{5.4cm}L{2.9cm}L{3.6cm}@{}}
+\toprule
+Round & Project & MW & Status (Nov 2026)\\
+\midrule
+AR1 (2015) & East Anglia One; Neart na Gaoithe & 714; 448 & operating\\
+AR2 (2017) & Hornsea 2; Moray East; Triton Knoll & 1,386; 950; 860 & operating\\
+AR3 (2019) & Dogger Bank A; Seagreen ph.\,1 & 1,200; 454 & operating\\
+AR3 (2019) & Dogger Bank B, C; Sofia ph.\,1 & 1,200; 1,200; 1,400 & under construction\\
+AR4 (2022) & Moray West & 294 & operating\\
+AR4 (2022) & Hornsea 3; East Anglia 3; Inch Cape & 2,852; 1,372; 1,080 & under construction\\
+AR4 (2022) & Norfolk Boreas ph.\,1 & 1,396 & stopped July 2023\\
+AR6 (2024) & East Anglia Two & 963 & under construction\\
+AR6 (2024) & Hornsea 4 & 2,400 & stopped May 2025\\
+\midrule
+AR3--AR6 & Forthwind, TwinHub (demonstrators); Green Volt (floating) & 12; 32; 400 & not built / CfD terminated / no FID found\\
+\bottomrule
+\end{tabular}
+\caption{Reference class: new UK CfD offshore wind winners, rounds 1--6 \cite{cfdar3,cfdar4,cfdar6}. AR5 had no offshore winner. Commercial-scale: 15/17 went ahead (8 operating, 7 under construction); post-2022 rounds (AR4, AR6): 5/7.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}L{4.2cm}cL{8.2cm}@{}}
+\toprule
+Undated project & GW (eq.) & Public status (Nov 2026)\\
+\midrule
+Vientos Magallánicos (CL) & 1.17 & wind for green ammonia; studies under way, no permit or FID; operations ``end of 2030'' \cite{vientos2024}\\
+Forged Ethic (US) & 0.32 & ``in development''; 2024 COD target missed, no construction start \cite{forged}\\
+Källmyrberget (SE) & 0.13 & permit stage, commissioning not determined\\
+Caltanissetta solar (IT) & 0.14 & not in RWE's 2026 agri-PV announcements\\
+Hill of Stroupster (UK) & 0.07 & no dated RWE announcement found\\
+\bottomrule
+\end{tabular}
+\caption{The five largest undated onshore/solar projects (67\% of undated GW), checked by hand. None has a public date before 2030.}
+\end{table}
+
+\section{Robustness checks}\label{app:robust}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}L{8.4cm}L{4.4cm}c@{}}
+\toprule
+Check & Result & Main case\\
+\midrule
+Calibration: $B$ fitted on 2019--2023, 2025 predicted & 56.6 vs 51.9\,Mt ($+9\%$) & --\\
+Calibration: leave-one-out mean absolute error & 11\% (max 2022, $-19\%$) & --\\
+Output calibrated on 2022 generation ($B_{gen}=1.02$) & ratio 0.48 & 0.52\\
+Track record, block bootstrap / without pre-2023 US assets & 0.35 / 0.21 & 0.34\\
+C2 factor for coverage 0.55 / 0.65 / 0.75 & 0.98 / 1.15 / 1.33 & 1.14\\
+Generic GEM offshore rate (0.14) instead of evidence & ratio 0.30 & 0.52\\
+Vanguard at its pre-FID value ($p=0.60$) / one year late likely ($p=0.45$) & 0.51 / 0.49 & 0.52\\
+Peers view, RWE European assets: GEM statuses / offshore corrected & 0.18 / 0.41 & --\\
+IEA multiples on RWE 2022 capacity (main / accel.\ / tripling) & not reached in any scenario & --\\
+EU NECP multiple, RWE EU wind (Current plan / Full delivery) & $\times$1.42 / $\times$2.23 vs $\times$1.95 & --\\
+\bottomrule
+\end{tabular}
+\caption{Robustness checks (Current plan, GEM-visible basis unless stated).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{r4_tornado.png}
+\caption{Median replacement ratio under one-at-a-time changes (Current plan, GEM-visible basis).}
+\end{figure}
+
+
 \end{document}
