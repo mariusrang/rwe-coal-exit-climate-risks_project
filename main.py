@@ -161,7 +161,7 @@ def main():
     params = {
         "source": "GEM Global Integrated Power Tracker, September 2026 V2 (CC BY 4.0)",
         "target": TARGET, "now": NOW, "N": N, "H_YEAR": H_YEAR, "cf_range": CF_RANGE, "cf_mode": CF_MODE, "ef": EF,
-        "B": B, "coal_cf_eff": coal_cf_eff, "build_rate": build_rate, "on_time": ON_TIME, "p_con": P_CON, "rho": RHO,
+        "B": B, "B_SE": cal["B_SE"], "coal_cf_eff": coal_cf_eff, "build_rate": build_rate, "on_time": ON_TIME, "p_con": P_CON, "rho": RHO,
         "cap_now": cap_now, "old_retiring": old, "coverage": coverage, "reported_2024": RWE_REPORTED_2024,
         "coal_gw_main": coal_gw_main, "coal_gw_noeems": coal_gw_noeems, "coal_gw_nogkm": coal_gw_nogkm, "coal_twh": coal_twh,
         "gas_gw": f30.gas_gw_now, "new_gas_gw": f30.new_gas_gw, "need_new_gw": need_new_gw, "req_pace": req,

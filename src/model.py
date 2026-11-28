@@ -304,7 +304,7 @@ class MonteCarlo:
         latent_rest = np.sqrt(rho_rest) * self.Z_rest[:, None] + np.sqrt(1 - rho_rest) * self.E
         return stats.norm.cdf(np.where(self.is_off, latent_off, latent_rest))
 
-    def p_matrix(self, include_undated=False, vanguard=None, ontime=ON_TIME, off_cut=1.0, br_alt=None, drop=()):
+    def p_matrix(self, include_undated=False, vanguard=None, ontime=ON_TIME, off_cut=1.0, br_alt=None, drop=(), ncb=None):
         """Matrix of probabilities (draws x projects) for the Current plan. The options are used for sensitivities."""
         P = np.zeros((N, len(self.gw)))
         for j, r in self.pipe.iterrows():
@@ -314,6 +314,8 @@ class MonteCarlo:
                 pm = r.p_main
                 if vanguard is not None and r["name"].startswith("Norfolk Vanguard"):
                     pm = vanguard
+                if ncb is not None and r["name"] in ("Nordsee 3 wind farm", "Delta Nordsee wind farm"):
+                    pm = ncb                     # Nordseecluster B (used by the dashboard slider)
                 if r.p_main < 0.9:
                     pm = pm * off_cut
                 if pm == 0.0:
