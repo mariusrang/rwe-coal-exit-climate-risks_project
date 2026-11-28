@@ -1,22 +1,22 @@
 case,ratio_median,P(ratio>=1),P_rounded
-Base case,0.5203925560678739,0.0002,0.0
+Base case,0.5203925560678738,0.0002,0.0
 Coverage-adjusted basis (onshore/solar ÷ 0.64),0.5832470706271593,0.0072,0.0
 Undated onshore/solar included,0.6124854832381843,0.0118,0.0
 "Undated included, except those checked with no path to 2030",0.5711483832967121,0.0026,0.0
 Norfolk Vanguard p = 0.45 (one year of delay is likely),0.4883344730291458,0.0002,0.0
 Norfolk Vanguard p = 0.9,0.5545546090997188,0.0004,0.0
 "Norfolk Vanguard p = 0.60 (pre-FID value, report of 8 Nov 2026)",0.5116108909879512,0.0002,0.0
-Solar outside Europe at CF 0.23 instead of 0.15,0.5231093525273232,0.0002,0.0
+Solar outside Europe at CF 0.23 instead of 0.15,0.523109352527323,0.0002,0.0
 Only capacity online before 31 Mar 2030,0.4198674858484842,0.0,0.0
 Germany + Netherlands pipeline only,0.11339941446130505,0.0,0.0
-Slippage factor 0.6 instead of 0.8,0.4963257624911762,0.0002,0.0
+Slippage factor 0.6 instead of 0.8,0.49632576249117627,0.0002,0.0
 Europe-only build rates,0.49630413277509544,0.0,0.0
 "RWE's own per-unit build rate (0.67, optimistic)",0.5158493754540708,0.0002,0.0
-B fixed at its point estimate,0.5222798127159843,0.0,0.0
-Output calibrated on 2022 generation (B_gen instead of B),0.4755825803277987,0.0,0.0
-Coal CF not calibrated (0.50 instead of 0.50 x B),0.4830404285999514,0.0,0.0
-Without Eemshaven (Lab 5 / biomass conversion),0.613253468999329,0.0064,0.0
-GKM excluded (operational control),0.5836409465506208,0.0022,0.0
+B fixed at its point estimate,0.5222798127159844,0.0,0.0
+Output calibrated on 2022 generation (B_gen instead of B),0.47558258032779877,0.0,0.0
+Coal CF not calibrated (0.50 instead of 0.50 x B),0.48304042859995144,0.0,0.0
+Without Eemshaven (Lab 5 / biomass conversion),0.6132534689993289,0.0064,0.0
+GKM excluded (operational control),0.5836409465506207,0.0022,0.0
 Independent projects (rho = 0),0.512463630310611,0.0,0.0
-Full fossil exit (coal + all gas),0.2047286018947624,0.0,0.0
+Full fossil exit (coal + all gas),0.20472860189476239,0.0,0.0
 "Horizon 2035 (expected value, AR7 projects included)",0.6775073646961287,,
