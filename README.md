@@ -27,7 +27,9 @@ H0 (from our V0) is evaluated through two criteria set after the V0 feedback, be
 | Extra dated wind + solar needed for C1 (P ≥ 0.66), illustrative threshold | ≈ 6.3 GW by 2030 (≈ 1.3 GW/yr) |
 | Norfolk Vanguard certain to be online (its FID of 11 Nov 2026 is already in the base case) / undated pipeline dated / both | 0.56 / 0.61 / 0.65 |
 | Robustness: B_gen output calibration / track record excl. acquisitions / RWE EU wind vs NECP | 0.48 / 0.21 / ×1.42 vs ×1.95 |
-| 2030 emission intensity vs SBTi target (0.159 tCO₂e/MWh, from RWE's published 0.55 in 2022) | 0.19–0.22, above target under our model assumptions |
+| 2030 emission intensity vs SBTi target (0.159 tCO₂e/MWh, from RWE's published 0.55 in 2022) | 0.19–0.23, above target under our model assumptions (emission gap ≈ 7.5 Mt, Current plan) |
+| Decarbonization levers: +6.3 GW dated wind + solar **and** gas run as backup (CF 0.30) | intensity ≈ 0.154, below target; ≈ 8.5 Mt CO₂ avoided per year |
+| Gross carbon bill 2026–2030 (Current plan, law) | ≈ €18 bn at €82/t, ≈ €24 bn on a rising path to €150/t |
 
 **Verdict:** on projects identifiable today H0 cannot be supported (C1 fails; C2 is not met at our central coverage estimate). In its V0 wording,
 the build-rate part of H0 holds, and C1 is met if everything planned before 2030 is built. RWE's coal timeline is aligned with the
@@ -38,23 +40,35 @@ Lab 5 (1.10) to the current estimate. Offshore probabilities are anchored on UK 
 ## Repo structure
 
 ```
-data/        GEM Global Integrated Power Tracker, September 2026 V2 (xlsx) – a .pkl cache is created on first run
-notebooks/   RWE_coal_exit_final_project.ipynb   <- the full final analysis (start here)
+main.py            <- single entry point: runs the whole analysis and rebuilds results/ and figures/
+src/
+  config.py           folders, assumptions, external figures (with sources) and colours
+  data_processing.py  loading and cleaning GEM, ownership shares, RWE audit, coal units, history, pipeline + evidence
+  model.py            sector view, calibration, replacement ratio, Monte Carlo, criteria C1/C2, benchmarks,
+                      sensitivities, SBTi intensity and emission gap, carbon costs, firm capacity, levers
+  visualization.py    every figure of the paper and of the slides
+notebooks/   RWE_coal_exit_final_project.ipynb   <- the same analysis, step by step with explanations
+data/        GEM Global Integrated Power Tracker, September 2026 V2 (xlsx) - a .pkl cache is created on first run
+results/     tables exported by main.py / the notebook (used by the app and the website)
+figures/     all figures of the paper (PNG, 200 dpi) and figures/slides/ for the presentation
+app/         streamlit_app.py  - interactive dashboard + simulator
+docs/        index.html        - static website (works on GitHub Pages: Settings -> Pages -> /docs)
+paper/       main.tex + main.pdf - paper for Overleaf
 labs/        lab5.ipynb (uncertainty lab) + its figure
-results/     tables exported by the notebook (used by the app and the website)
-figures/     all figures of the paper (PNG, 200 dpi)
-app/         streamlit_app.py  – interactive dashboard + simulator
-docs/        index.html        – static website (works on GitHub Pages: Settings → Pages → /docs)
-paper/       main.tex + main.pdf – paper for Overleaf (upload main.tex + the figures/ folder)
 ```
+
+`main.py` and the notebook give exactly the same tables and figures.
 
 ## How to run
 
+Dependencies: Python 3.10+ with numpy, pandas, scipy, matplotlib, openpyxl (plus jupyter, streamlit and plotly for the notebook and the app).
+Input data: the GEM Excel file in `data/` (already in the repo).
+
 ```bash
 pip install -r requirements.txt
-jupyter notebook notebooks/RWE_coal_exit_final_project.ipynb   # Kernel -> Restart & Run All (~1 min first time)
+python main.py                                                   # whole analysis, about a minute the first time
 streamlit run app/streamlit_app.py                              # dashboard on http://localhost:8501
-# website: open docs/index.html in a browser
+jupyter notebook notebooks/RWE_coal_exit_final_project.ipynb   # optional: the step-by-step version
 ```
 
 ## Data and license

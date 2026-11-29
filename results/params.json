@@ -44,6 +44,7 @@
   "gas": 0.4
  },
  "B": 0.9248690392378399,
+ "B_SE": 0.04556714074866251,
  "coal_cf_eff": 0.46243451961891996,
  "build_rate": {
   "offshore": 0.14346831183594033,
@@ -143,8 +144,8 @@
    "basis": "GEM",
    "new_GW_median": 5.8449,
    "new_GW_p05": 3.5938999999999997,
-   "new_GW_p95": 7.924899999999999,
-   "ratio_median": 0.5203925560678739,
+   "new_GW_p95": 7.9249,
+   "ratio_median": 0.5203925560678738,
    "ratio_p05": 0.31176531568868804,
    "ratio_p95": 0.7254687836981062,
    "P(ratio>=1)": 0.0002,
@@ -157,8 +158,8 @@
    "new_GW_p05": 8.661961666666668,
    "new_GW_p95": 13.816706666666667,
    "ratio_median": 1.0212956768530956,
-   "ratio_p05": 0.7155158465852233,
-   "ratio_p95": 1.3206795873586519,
+   "ratio_p05": 0.715515846585223,
+   "ratio_p95": 1.3206795873586517,
    "P(ratio>=1)": 0.552,
    "implied_pace_GW_yr": 2.457613333333333
   },
@@ -178,8 +179,8 @@
    "scenario": "Current plan",
    "basis": "adjusted",
    "new_GW_median": 6.825883928631431,
-   "new_GW_p05": 4.106341354017778,
-   "new_GW_p95": 10.003394726190445,
+   "new_GW_p05": 4.106341354017777,
+   "new_GW_p95": 10.003394726190447,
    "ratio_median": 0.5832470706271593,
    "ratio_p05": 0.3489315911295551,
    "ratio_p95": 0.8481108989687224,
@@ -189,11 +190,11 @@
   {
    "scenario": "Full delivery",
    "basis": "adjusted",
-   "new_GW_median": 15.527033338588877,
+   "new_GW_median": 15.527033338588879,
    "new_GW_p05": 10.565319149825232,
    "new_GW_p95": 17.645122836201914,
    "ratio_median": 1.2252114895629416,
-   "ratio_p05": 0.8519270434597173,
+   "ratio_p05": 0.8519270434597171,
    "ratio_p95": 1.5977717197880523,
    "P(ratio>=1)": 0.8404,
    "implied_pace_GW_yr": 3.1054066677177756
@@ -215,7 +216,7 @@
   {
    "index": "Current plan, GEM-visible, end 2030",
    "P(ratio>=1)": 0.0002,
-   "median ratio": 0.5203925560678739,
+   "median ratio": 0.5203925560678738,
    "rounded": 0.0,
    "likelihood": "exceptionally unlikely",
    "C1 pass (P >= 0.66)": false
@@ -312,5 +313,9 @@
  "guidance_pace": 3.1666666666666665,
  "guidance_ratio": 1.4232555673513556,
  "existing_re_2030_twh": 33.62538944495825,
- "other_re_twh": 6.199999999999999
+ "other_re_twh": 6.199999999999999,
+ "gas_cf_needed_for_sbti": {
+  "identifiable pipeline only": 0.23,
+  "with + 6.3 GW (L1)": 0.31
+ }
 }

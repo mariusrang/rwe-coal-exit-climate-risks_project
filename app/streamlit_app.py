@@ -1,9 +1,10 @@
 """RWE coal exit dashboard (Climate Risks, IDSI 51003).
 
 Run from the repo root:   streamlit run app/streamlit_app.py
-Needs the files in results/ (created by the last cell of notebooks/RWE_coal_exit_final_project.ipynb).
+Needs the files in results/ (created by `python main.py` or by the last cell of the notebook).
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,9 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
+sys.path.insert(0, str(ROOT))            # so that the app can use the model code in src/
+from src.config import SEED, N as N_DRAWS, RHO
+from src.model import MonteCarlo
 
 st.set_page_config(page_title="RWE coal exit tracker", page_icon="⚡", layout="wide")
 
@@ -40,32 +44,26 @@ H = P["H_YEAR"]
 
 
 @st.cache_data
-def simulate(ontime, vanguard, ncb, undated, adjusted, perimeter, timing, rho_off, full, n=4000, seed=42):
-    rng = np.random.default_rng(seed)
-    gw = pipe.gw.to_numpy()
-    tech = pipe.tech.to_numpy()
-    p = np.where(pipe.is_off_ev, pipe.p_main,
-                 np.where(pipe.is_con, P["p_con"],
-                          (pipe.p_main + (pipe.p_undated if undated else 0)) * ontime / P["on_time"])).astype(float)
-    p = np.where(pipe.name.str.startswith("Norfolk Vanguard"), vanguard, p)
-    p = np.where(pipe.name.isin(["Nordsee 3 wind farm", "Delta Nordsee wind farm"]), ncb, p)
+def simulate(ontime, vanguard, ncb, undated, adjusted, perimeter, timing, rho_off, full):
+    """Runs the SAME Monte Carlo as main.py / the notebook (src/model.py), so the default settings
+    give exactly the published results. Each slider changes only its own assumption."""
+    p_ = pipe.rename(columns={"tech": "grp", "status": "Status", "country": "Country/area"})
+    p_["exp_gw"] = p_.p_main * p_.gw
+    adj = np.where(p_.grp.ne("offshore"), 1 / P["coverage"], 1.0)
+    b_draw = np.clip(np.random.default_rng(SEED + 7).normal(P["B"], P["B_SE"], N_DRAWS), 0.3, 1.5)   # same draws as calibrate()
+    mc = MonteCarlo(p_, adj, P["build_rate"], P["coal_gw_main"], b_draw)
     if full:
-        p = (pipe.p_full + 0.8 * (pipe.p_undated > 0)).to_numpy(float)
-    p = np.clip(p, 0, 1)
-    mask = np.ones(len(gw))
+        prob = mc.p_full()
+    else:
+        prob = mc.p_matrix(include_undated=undated, vanguard=vanguard, ontime=ontime, ncb=ncb)
+    mask = np.ones(len(p_))
     if perimeter == "Germany + Netherlands":
-        mask *= pipe.de_nl.to_numpy()
+        mask = mask * p_.de_nl.to_numpy()
     if timing == "Online before 31 Mar 2030":
-        mask *= pipe.in_exit.to_numpy()
-    a = np.where((tech != "offshore") & adjusted, 1 / P["coverage"], 1.0)
-    is_off = tech == "offshore"
-    z_off, z_rest, e = rng.standard_normal(n), rng.standard_normal(n), rng.standard_normal((n, len(gw)))
-    lat = np.where(is_off, np.sqrt(rho_off) * z_off[:, None] + np.sqrt(1 - rho_off) * e,
-                   np.sqrt(0.3) * z_rest[:, None] + np.sqrt(0.7) * e)
-    on = (stats.norm.cdf(lat) < p).astype(float) * mask
-    cf = {k: rng.triangular(*v, n) for k, v in P["cf_range"].items()}
-    unit_cf = np.column_stack([cf[t] for t in tech])
-    return on @ (gw * a), (on * unit_cf) @ (gw * a) * H, cf["coal"]
+        mask = mask * p_.in_exit.to_numpy()
+    U = mc.U_corr if rho_off == RHO["offshore"] else mc.uniforms(rho_off, RHO["rest"])
+    new_gw, new_twh = mc.run(prob, U=U, basis="adjusted" if adjusted else "GEM", mask=mask)
+    return new_gw, new_twh, mc.coal_twh_draw
 
 
 # ------------------------------------------------------------------ header
@@ -113,8 +111,11 @@ with tabs[0]:
         coal_gw -= coal.loc[coal.corrected, "coal_mw"].sum() / 1000
     if not include_gkm:
         coal_gw -= coal.loc[coal.label.str.startswith("GKM"), "coal_mw"].sum() / 1000
-    new_gw, new_twh, coal_cf_draw = simulate(ontime, vanguard, ncb, undated, adjusted, perimeter, timing, rho, full)
-    coal_twh = coal_gw * coal_cf_draw / P["cf_mode"]["coal"] * ccf * H
+    new_gw, new_twh, coal_twh_base = simulate(ontime, vanguard, ncb, undated, adjusted, perimeter, timing, rho, full)
+    # the slider shows the calibrated factor rounded to 0.01; untouched, we use the exact value
+    ccf_used = P["coal_cf_eff"] if abs(ccf - round(P["coal_cf_eff"], 2)) < 1e-9 else ccf
+    coal_twh = coal_twh_base * (coal_gw / P["coal_gw_main"]) * (ccf_used / P["coal_cf_eff"])
+    coal_twh_central = coal_gw * ccf_used * H          # same definition as the paper (central capacity factor)
     ratio = new_twh / coal_twh
 
     with right:
@@ -131,8 +132,8 @@ with tabs[0]:
         fig.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10), template="simple_white",
                           xaxis_title="Replacement ratio in 2030 (new wind+solar TWh ÷ coal TWh)", yaxis_title="draws")
         st.plotly_chart(fig, width="stretch")
-        st.info(f"Coal output to replace: **{coal_gw:.2f} GW → {np.median(coal_twh):.1f} TWh/yr**. "
-                f"Pace needed for ratio = 1 ≈ **{np.median(coal_twh) / (P['pipe_cf'] * H) / 5:.2f} GW/yr** "
+        st.info(f"Coal output to replace: **{coal_gw:.2f} GW → {coal_twh_central:.1f} TWh/yr**. "
+                f"Pace needed for ratio = 1 ≈ **{coal_twh_central / (P['pipe_cf'] * H) / 5:.2f} GW/yr** "
                 f"(RWE best 3-year average: {P['pace']['GEM-visible']['best 3-year average']:.2f} GEM-visible, "
                 f"{P['pace']['coverage-adjusted']['best 3-year average']:.2f} coverage-adjusted).")
     st.markdown("**Notebook results (5,000 draws, correlated projects)**")

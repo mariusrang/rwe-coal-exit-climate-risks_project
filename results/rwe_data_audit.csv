@@ -1,0 +1,8 @@
+issue,what GEM shows,what we know,what we do
+Ownership coverage,28% of units have a parent,98% name an RWE entity as owner,RWE kept; equity shares read from GEM's percentages
+Wind + solar coverage,11.6 GW visible at end 2024,RWE reports 18.0 GW (Annual Report 2024),results on two bases: GEM-visible and coverage-adjusted
+Eemshaven coal plant,listed under Essent NV [100%]...,"owned by RWE, ~25% biomass","added at 100%, 75% counted as coal"
+Lignite closing dates,Neurath F and G retire in 2033,lignite power ends on 31 March 2030 by law,main case = law; 2033 reserve as a sensitivity
+Stale status,Weisweiler F 'operating' with retirement year 2024,closed,dropped
+Pipeline dates,34% of pipeline MW dated,most projects have no public date,"undated projects excluded from the main case, tested as a sensitivity"
+Offshore statuses,several projects still 'pre-construction',"under construction, sold or after 2030 (press releases)",every offshore project checked by hand (Part 2.6)

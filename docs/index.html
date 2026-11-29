@@ -227,7 +227,7 @@ footer a, .src a { color: var(--accent); }
   <div class="stack">
     <span class="eyebrow">4 · The metric, live</span>
     <h2>Run the Monte Carlo yourself</h2>
-    <p>Replacement ratio = output of new wind + solar online by 2030 ÷ output of the coal RWE committed to close (TWh/yr). Each of the <span id="t-nproj">–</span> pipeline units is drawn with its probability; offshore projects share a common shock. 3,000 draws run in your browser each time you change a setting.</p>
+    <p>Replacement ratio = output of new wind + solar online by 2030 ÷ output of the coal RWE committed to close (TWh/yr). Each of the <span id="t-nproj">–</span> pipeline units is drawn with its probability; offshore projects share a common shock. With the default settings the numbers are the published result (5,000 draws, the same model as the paper); when you change a setting, a quicker 3,000-draw approximation runs in your browser.</p>
   </div>
   <div class="presets" id="presets">
     <button class="preset" data-s="Current plan">Current plan</button>
@@ -344,7 +344,7 @@ footer a, .src a { color: var(--accent); }
   </ol>
   <div class="stack">
     <h3>Limits</h3>
-    <p class="small">GEM ownership coverage (64%) and a mostly undated pipeline make our main case a lower bound by construction. Sector build rates (resolved projects only, global), the 0.8 slippage factor, the offshore probabilities and the correlation are assumptions; our back-test suggests the 90% intervals are still too narrow. Capacity factors are constant; utilisation is calibrated on five years. Norfolk Vanguard's investment decision was targeted for summer 2026; we found no public confirmation as of 8 November 2026.</p>
+    <p class="small">GEM ownership coverage (64%) and a mostly undated pipeline make our main case a lower bound by construction. Sector build rates (resolved projects only, global), the 0.8 slippage factor, the offshore probabilities and the correlation are assumptions; our back-test suggests the 90% intervals are still too narrow. Capacity factors are constant; utilisation is calibrated on five years.</p>
   </div>
 </div></section>
 
@@ -520,11 +520,18 @@ function simulate() {
     }
     gw[i] = g; ratio[i] = twh / coalTWh;
   }
-  const med = quant(ratio, 0.5), lo = quant(ratio, 0.05), hi = quant(ratio, 0.95), pge = ratio.filter(x => x >= 1).length / n;
+  let med = quant(ratio, 0.5), lo = quant(ratio, 0.05), hi = quant(ratio, 0.95), pge = ratio.filter(x => x >= 1).length / n, gwMed = quant(gw, 0.5);
+  /* default settings: show the published result (5,000 draws, same model as the paper) instead of the browser approximation */
+  const isDefault = S.ontime === P.on_time && S.nv === 0.65 && S.ncb === 0.85 && S.rho === 0.5 && S.ccf === +P.coal_cf_eff.toFixed(2)
+    && !und && !adjB && !denl && !exitO && document.getElementById("c-eems").checked && document.getElementById("c-gkm").checked;
+  if (isDefault) {
+    const o = scen[MODE + "|GEM"];
+    med = o.ratio_median; lo = o.ratio_p05; hi = o.ratio_p95; pge = o["P(ratio>=1)"]; gwMed = o.new_GW_median;
+  }
   document.getElementById("r-med").textContent = fmt(med);
   document.getElementById("r-ci").textContent = fmt(lo) + "–" + fmt(hi);
   document.getElementById("r-p").textContent = "≈ " + r05(pge);
-  document.getElementById("r-gw").textContent = fmt(quant(gw, 0.5), 1);
+  document.getElementById("r-gw").textContent = fmt(gwMed, 1);
   const pill = document.getElementById("r-pill");
   pill.className = "pill " + (pge >= 0.66 ? "ok" : pge >= 0.33 ? "mid" : "no");
   pill.textContent = pge >= 0.66 ? "COAL OUTPUT REPLACED: LIKELY" : pge >= 0.33 ? "ABOUT AS LIKELY AS NOT" : "NOT REPLACED: UNLIKELY";
