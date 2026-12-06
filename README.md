@@ -53,7 +53,7 @@ results/     tables exported by main.py / the notebook (used by the app and the 
 figures/     all figures of the paper (PNG, 200 dpi) and figures/slides/ for the presentation
 app/         streamlit_app.py  - interactive dashboard + simulator
 docs/        index.html        - static website (works on GitHub Pages: Settings -> Pages -> /docs)
-paper/       main.tex + main.pdf - paper for Overleaf
+paper/       final_report.pdf + final_presentation.pptx (final deliverables), main.tex (earlier LaTeX draft)
 labs/        lab5.ipynb (uncertainty lab) + its figure
 ```
 
