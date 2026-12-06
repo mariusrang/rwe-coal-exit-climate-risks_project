@@ -18,16 +18,16 @@ H0 (from our V0) is evaluated through two criteria set after the V0 feedback, be
 | | Value |
 |---|---|
 | Coal to replace (equity, coal part, Eemshaven fixed, CF calibrated on RWE's official Scope 1, B = 0.92) | 7.9 GW → 32.1 TWh/yr |
-| Ratio 2030, Track record (GEM-visible) | 0.34 [0.19–0.54] |
+| Ratio 2030, Track record (GEM-visible) | 0.34 [0.20–0.54] |
 | Ratio 2030, **Current plan** (GEM-visible / coverage-adjusted) | **0.52** [0.31–0.73] / 0.58 |
-| Ratio 2030, Full delivery (GEM-visible / coverage-adjusted) | 1.02 (P ≈ 0.55) / 1.22 (P ≈ 0.85) |
+| Ratio 2030, Full delivery (GEM-visible / coverage-adjusted) | 1.02 (P ≈ 0.55) / 1.23 (P ≈ 0.84) |
 | Ratio, Germany + Netherlands pipeline only | 0.11 |
 | Pace needed / implied by identifiable projects / RWE guidance 2026-31 | 2.23 / 1.17 / 3.17 GW/yr |
 | Needed ÷ RWE best 3-year pace (coverage-adjusted, decisive / GEM-visible / RWE-reported) | 1.14 / 1.78 / 0.93 (C2 passes only if GEM coverage ≤ 56%) |
 | Extra dated wind + solar needed for C1 (P ≥ 0.66), illustrative threshold | ≈ 6.3 GW by 2030 (≈ 1.3 GW/yr) |
 | Norfolk Vanguard certain to be online (its FID of 11 Nov 2026 is already in the base case) / undated pipeline dated / both | 0.56 / 0.61 / 0.65 |
 | Robustness: B_gen output calibration / track record excl. acquisitions / RWE EU wind vs NECP | 0.48 / 0.21 / ×1.42 vs ×1.95 |
-| 2030 emission intensity vs SBTi target (0.159 tCO₂e/MWh, from RWE's published 0.55 in 2022) | 0.19–0.23, above target under our model assumptions (emission gap ≈ 7.5 Mt, Current plan) |
+| 2030 emission intensity vs SBTi target (0.159 tCO₂e/MWh, from RWE's published 0.55 in 2022) | 0.22, above target under our model assumptions (emission gap ≈ 7.5 Mt, Current plan) |
 | Decarbonization levers: +6.3 GW dated wind + solar **and** gas run as backup (CF 0.30) | intensity ≈ 0.154, below target; ≈ 8.5 Mt CO₂ avoided per year |
 | Gross carbon bill 2026–2030 (Current plan, law) | ≈ €18 bn at €82/t, ≈ €24 bn on a rising path to €150/t |
 

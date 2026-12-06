@@ -4,6 +4,3 @@ __pycache__/
 .DS_Store
 ~$*.xlsx
 data/*.pkl
-paper/*.aux
-paper/*.log
-paper/*.out
